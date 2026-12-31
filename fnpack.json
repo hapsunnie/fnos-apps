@@ -1,0 +1,191 @@
+{
+  "schema_version": "2",
+  "source_info": {
+    "name": "hapsunnie 应用源",
+    "author": "hapsunnie",
+    "homepage": "https://github.com/hapsunnie/fnos-apps",
+    "description": "自建 fnOS 应用源：Clash 代理、文档字体、网络打印、影视投屏到HDMI，以及 S2（RK3568）专属的硬件管家与 NPU 修复。"
+  },
+  "apps": {
+    "fnclash": {
+      "display_name": "Clash 代理",
+      "desc": "在 NAS 上跑 Clash（Mihomo）代理内核，替代 Docker 部署方式。内置官方内核与 metacubexd 面板，装完即用、首装不依赖外网；能连通 GitHub 时自动换用更新的内核。面板里管节点、规则、连接与日志，局域网设备把代理指向 NAS 的代理端口即可；支持导入完整 Clash yaml、TUN 接管、订阅定时更新与内核手动更新。停止服务时自动把代理端口切成直连兜底；也可当局域网 DNS 用：DoH 上游干净解析 + 广告域名拒解析，误杀可按域名加白名单放行。",
+      "platform": ["all"],
+      "categories": ["系统工具"],
+      "icon_url": "icons/fnclash.PNG",
+      "readme_url": "https://github.com/hapsunnie/fnClash#readme",
+      "bug_report_url": "https://github.com/hapsunnie/fnClash/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/fnClash",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "root",
+      "is_docker": false,
+      "releases": {
+        "1.0.20": {
+          "changelog": "新增「广告拦截白名单」：按域名放行（含子域，最多 200 条），点应用立即生效、升级重装保留；订阅拉取默认只走 https，明文 http 订阅需显式打开开关；失败原因按协议被拒 / 证书校验失败 / 连不上分列，https 被重定向降级同样拦下。",
+          "updated_at": "2026-12-30T04:15:28+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/hapsunnie/fnClash/releases/download/v1.0.20/fnclash-1.0.20-all.fpk",
+              "sha256": "0ccb90f53e3c2cc90f5cb582bdc5d12f9764293c108131c7dc48c848ad3dab9d",
+              "size": 56625503
+            }
+          }
+        }
+      }
+    },
+    "fnfonts": {
+      "display_name": "文档字体",
+      "desc": "给飞牛自带「Office文档」应用（ONLYOFFICE）加字体的图形化管理入口。把字体文件拖进页面即完成校验与投送：先检查字体是否完好、读出英文族名（OnlyOffice 的字体选择器只认英文族名），再复制到「Office文档」读取自定义字体的目录。改完字体点一次重建索引，应用会调用「Office文档」自带命令并重启相关服务。支持 ttc / otc 集合字体自动拆分、中文与字重标记、字形预览；字体真源放在存储空间，系统盘与应用升级都不会把字体弄丢，「Office文档」升级后页面会提示重建索引。",
+      "platform": ["all"],
+      "categories": ["系统工具"],
+      "icon_url": "icons/fnfonts.PNG",
+      "preview_urls": ["previews/fnfonts-app-home.jpg", "previews/fnfonts-app-fonts.jpg"],
+      "readme_url": "https://github.com/hapsunnie/fnfonts#readme",
+      "bug_report_url": "https://github.com/hapsunnie/fnfonts/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/fnfonts",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "root",
+      "is_docker": false,
+      "service_port": "8791",
+      "releases": {
+        "0.2.13": {
+          "changelog": "字体预览跨后台刷新保持：展开后的预览不会被状态刷新收起，字形也保持所选字体，直到手动点「收起」；修改示例文字时，已展开的预览即时更新。同时声明最低系统版本，配合统一网关入口在受支持的系统上直接打开应用。",
+          "updated_at": "2026-12-31T13:10:18+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/hapsunnie/fnfonts/releases/download/v0.2.13/fnfonts-0.2.13-all.fpk",
+              "sha256": "c70ee6c57e2c64ad261559317f16b894d195eb6967ebf81bff8dcaba2e7c877a",
+              "size": 1364304
+            }
+          }
+        }
+      }
+    },
+    "cupsprint": {
+      "display_name": "网络打印",
+      "desc": "把插在 NAS 上的 USB 打印机变成手机可直接打印的网络打印机。安装后 iPhone / iPad 在系统打印面板里直接出现，Android 通过默认打印服务发现，同时提供 ipp:// 给 Windows / macOS；插上打印机即可，其余步骤自动完成。页面首屏先出骨架、状态后台补齐，CUPS 查询与设备扫描都带超时，cupsd 卡住也不会拖住界面。",
+      "platform": ["all"],
+      "categories": ["系统工具"],
+      "icon_url": "icons/cupsprint.PNG",
+      "readme_url": "https://github.com/hapsunnie/fnos-CUPS-printer#readme",
+      "bug_report_url": "https://github.com/hapsunnie/fnos-CUPS-printer/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/fnos-CUPS-printer",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "root",
+      "is_docker": false,
+      "releases": {
+        "1.3.2": {
+          "changelog": "页面首屏先出骨架、状态交给后台补齐，不再长时间白屏；动态状态区每 8 秒局部刷新，取代 45 秒整页重载；CUPS 查询（3 秒）与设备扫描（6 秒）带超时，设备枚举缓存 90 秒。打印链路、CUPS 配置与队列未改动。",
+          "updated_at": "2026-12-28T09:59:34+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/hapsunnie/fnos-CUPS-printer/releases/download/v1.3.2/cupsprint-1.3.2-all.fpk",
+              "sha256": "9e04cb192cf4fa5fe0276f0202745fc16017872e0a29b8266386bef112f5d71e",
+              "size": 59878
+            }
+          }
+        }
+      }
+    },
+    "FNvideo-HDMI": {
+      "display_name": "影视投屏到HDMI",
+      "desc": "给系统自带的「影视」加一个「投屏到HDMI」按钮：在网页里照常浏览、播放，点一下就把画面和声音直接送到这台 NAS 的 HDMI 输出。安装时只在原生影视首页 index.html 的 &lt;/body&gt; 前注入 1 行 script（留 .fntv.bak 备份），卸载或升级自动回滚，其余字节不动。播放链路为 MPP 硬解 → RGA 转换 → DRM 直出，音频由播放器进程内的 ALSA 当主时钟，并内置按帧率标定的音画同步补偿。手机端、电脑端通用。仅支持 ARM 机型。",
+      "platform": ["arm"],
+      "categories": ["影音娱乐"],
+      "icon_url": "icons/FNvideo-HDMI.PNG",
+      "readme_url": "https://github.com/hapsunnie/FNvideo-HDMI#readme",
+      "bug_report_url": "https://github.com/hapsunnie/FNvideo-HDMI/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/FNvideo-HDMI",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "8787",
+      "releases": {
+        "2.0.20": {
+          "changelog": "清单里的「应用介绍」改用不含分号的写法，应用中心详情页整段可读、不再被截断；投屏与播放链路未改动。",
+          "updated_at": "2026-12-28T10:02:08+08:00",
+          "os_min_version": "1.0.0",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/hapsunnie/FNvideo-HDMI/releases/download/v2.0.20/FNvideo-HDMI_2.0.20_arm.fpk",
+              "sha256": "a521021d99da6f8f84c59802012fac76b9221d8cb5fad37ca474d24d681eb603",
+              "size": 145839
+            }
+          }
+        }
+      }
+    },
+    "s2hwctl": {
+      "display_name": "S2 硬件管家（wocyber 衍生）",
+      "desc": "专为智小惠S2 NAS 刷飞牛 fnOS 定制的 S2 硬件管家：电源灯、硬盘灯、风扇、蜂鸣器、定时开关机全部收进一个可视化控制台，无需 SSH 即可随手调节；内置「脚本拖放修复窗口」，把 .sh / .run 拖进去就能执行并实时查看日志。本版起不自带任何硬件补丁：不刷 DTB、不跑 install_all.sh / deploy.sh、不做自愈、不装私有风扇驱动、不直控 GPIO，一切走 DTB 标准节点与内核标准接口。温控按 CPU 与硬盘各自 4 个锚点两路取高写 hwmon，检测到镜像内嵌温控引擎时让位不抢；随包带温控曲线卡与在线升级卡，基础包 / 自愈包 / 硬件管家可分别检查升级。仅适用于智小惠 / Wocyber S2 与 升腾铁牛 Tero1 NAS（RK3568）。",
+      "platform": ["arm"],
+      "categories": ["硬件驱动"],
+      "icon_url": "icons/s2hwctl.png",
+      "readme_url": "https://github.com/hapsunnie/wocyber-s2-thermal#readme",
+      "bug_report_url": "https://github.com/hapsunnie/wocyber-s2-thermal/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/wocyber-s2-thermal",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "service_port": "18899",
+      "releases": {
+        "2.0.8": {
+          "changelog": "脚本可带参数运行：右键选「带参数运行」，填入启动参数后执行；更新提示更精准，当前版本不低于线上时不再重复提示更新；硬盘灯说明文字精简。",
+          "updated_at": "2026-12-23T15:04:00+08:00",
+          "os_min_version": "0.9.0",
+          "packages": {
+            "arm": {
+              "download_url": "https://raw.githubusercontent.com/hapsunnie/wocyber-s2-thermal/main/pkg/s2hwctl-2.0.8.fpk",
+              "sha256": "062013262a71140d4ea6dab0107586e31d8ddd2d852bf3764f2fa4e655131beb",
+              "size": 331468
+            }
+          }
+        }
+      }
+    },
+    "s2npufix": {
+      "display_name": "S2 NPU 修复（RK3568）",
+      "desc": "【仅适用 智小惠/Wocyber S2 与 升腾铁牛 Tero1 NAS（同为 RK3568 / RKNPU lite，跑 fnOS ARM）】修 fnOS ARM 在 RK3568 上 NPU 不工作的问题：监控面板 NPU 占用一直 0%、相册「使用人脸识别」回退到 CPU/ONNX。根因是 --rknn_core_mask 参数 RKNPU lite 不支持，ai_manager 下发失败后把该能力永久降级。本包在三处模型子进程上套同名包装器：txt2vec / img2vec 剥掉 core_mask，face_det 把 ONNX 启动命令改写成 RKNN。应用中心只有启用 / 停用 / 卸载三个动作，启用幂等，OTA 换过内核后再点一次「启用」即检测并重装激活。不碰内核、DTB、/boot，也不改任何服务单元。",
+      "platform": ["arm"],
+      "categories": ["硬件驱动"],
+      "icon_url": "icons/s2npufix.PNG",
+      "readme_url": "https://github.com/hapsunnie/npu-fix#readme",
+      "bug_report_url": "https://github.com/hapsunnie/npu-fix/issues",
+      "maintainer": "hapsunnie",
+      "maintainer_url": "https://github.com/hapsunnie/npu-fix",
+      "distributor": "hapsunnie",
+      "distributor_url": "https://github.com/hapsunnie/fnos-apps",
+      "run_as": "root",
+      "install_type": "",
+      "is_docker": false,
+      "releases": {
+        "1.1.0": {
+          "changelog": "按钮口径对齐应用中心：只有启用 / 停用 / 卸载；启用幂等、系统 OTA 换过内核后点一次即重装激活；新增检测报告（机型与内核、上次启用时的内核、三处现状、*.real 备份、core_mask 证据数、NPU 负载）；应用中心状态改为按「三处是否都是本版包装器」判定，被覆盖后如实显示未运行。",
+          "updated_at": "2026-12-31T23:10:00+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://raw.githubusercontent.com/hapsunnie/npu-fix/main/pkg/S2-npu-fix-1.1.0.fpk",
+              "sha256": "25254895034c856c1082b6e66b15cfa5ffda5d0ea22068d8d0030c1392c4ebd3",
+              "size": 142363
+            }
+          }
+        }
+      }
+    }
+  }
+}
